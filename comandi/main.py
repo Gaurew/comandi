@@ -1,6 +1,6 @@
 #TODO: write docs and comments 
 
-import pkg_resources
+from importlib import resources
 import sys
 import subprocess
 import json
@@ -88,8 +88,8 @@ def print_introduction():
 
 def load_prompt():
     try:
-        prompt_path = pkg_resources.resource_filename('comandi', 'prompt.json')
-        with open(prompt_path, 'r') as file:
+        prompt_path = resources.files('comandi').joinpath('prompt.json')
+        with prompt_path.open('r') as file:
             data = json.load(file)
             return data['prompt_template']
     except FileNotFoundError:
